@@ -7,14 +7,17 @@ from torchvision import datasets, transforms
 
 
 class BaselineMLP(nn.Module):
-    def __init__(self):
+    def __init__(self, dropout: float = 0.3):
         super().__init__()
         self.net = nn.Sequential(
             nn.Flatten(),
             nn.Linear(28 * 28, 256),
+            nn.BatchNorm1d(256),
             nn.ReLU(),
+            nn.Dropout(dropout),
             nn.Linear(256, 128),
             nn.ReLU(),
+            nn.Dropout(dropout),
             nn.Linear(128, 10),
         )
 
